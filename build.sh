@@ -43,5 +43,5 @@ if [[ ! -f "$disc_data/LEVELS/CANADA/CANADA.PIC" ]]; then
 fi
 
 # The boot image must match the current input even when its files are older.
-make -j"${JOBS:-4}" dreamcast-320x240-fps DC_REBUILD_BOOT=1 \
+make -j"${JOBS:-4}" ignition-dc DC_REBUILD_BOOT=1 \
     DC_DATA="$disc_data" MKDCDISC="$mkdcdisc_path"

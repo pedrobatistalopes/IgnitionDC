@@ -363,7 +363,7 @@ dreamcast-320x240-audio-test:
 		DC_EXTRA_FLAGS='-DIGN_DC_320X240 -DIGN_DC_30FPS_TEST -DIGN_DC_AUDIO_22KHZ_TEST -DIGN_DC_UNLOCK_ALL -DIGN_DC_PTBR' \
 		DC_COMPACT_NAME=ignition-320x240-audio-test cdi-compact
 
-DC_FPS_FLAGS := -DIGN_DC_FPS -DIGN_DC_QUIET -DIGN_DC_30FPS_TEST -DIGN_DC_AUDIO_22KHZ_TEST -DIGN_DC_UNLOCK_ALL -DIGN_DC_PTBR
+DC_COMPACT_FLAGS := -DIGN_DC_QUIET -DIGN_DC_30FPS_TEST -DIGN_DC_AUDIO_22KHZ_TEST -DIGN_DC_UNLOCK_ALL -DIGN_DC_PTBR
 
 .PHONY: dreamcast-320x240-fps dreamcast-400x250-fps dreamcast-640x480-fps
 dreamcast-320x240-fps: DC_RESOLUTION = IGN_DC_320X240
@@ -372,5 +372,11 @@ dreamcast-640x480-fps: DC_RESOLUTION = IGN_DC_640X480
 
 dreamcast-320x240-fps dreamcast-400x250-fps dreamcast-640x480-fps:
 	$(MAKE) -f platforms/dreamcast/Makefile DC_BUILD=build-dreamcast/$(@:dreamcast-%=%) \
-		DC_EXTRA_FLAGS='$(DC_FPS_FLAGS) -D$(DC_RESOLUTION)' DC_DEBUG_FLAGS=-g0 DC_LDFLAGS=-Wl,--strip-debug \
+		DC_EXTRA_FLAGS='$(DC_COMPACT_FLAGS) -DIGN_DC_FPS -D$(DC_RESOLUTION)' DC_DEBUG_FLAGS=-g0 DC_LDFLAGS=-Wl,--strip-debug \
 		DC_COMPACT_NAME=$(@:dreamcast-%=ignition-%) cdi-compact
+
+.PHONY: ignition-dc
+ignition-dc:
+	$(MAKE) -f platforms/dreamcast/Makefile DC_BUILD=build-dreamcast/ignition-dc \
+		DC_EXTRA_FLAGS='$(DC_COMPACT_FLAGS) -DIGN_DC_320X240' \
+		DC_DEBUG_FLAGS=-g0 DC_LDFLAGS=-Wl,--strip-debug DC_COMPACT_NAME=ignition-dc cdi-compact

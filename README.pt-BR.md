@@ -11,8 +11,7 @@ Port para Sega Dreamcast de *Ignition*, jogo de corrida lançado para PC em
 
 ## Recursos
 
-- Corridas renderizadas em 320×240 com saída em 640×480.
-- Limite de 30 FPS e contador de FPS na tela.
+- Renderização das corridas por software, com saída em 640×480 e limite de 30 FPS.
 - Efeitos sonoros estéreo a 22,05 kHz pelo AICA, silenciados durante a pausa.
 - Controles do Dreamcast, guia de botões no menu, opção Brasil e saves no VMU.
 
@@ -38,7 +37,7 @@ um diretório já extraído que contenha `LEVELS/CANADA/CANADA.PIC`. Use
 ambiente. Se o `mkdcdisc` estiver fora do `PATH`, indique o executável com
 `MKDCDISC`.
 
-O arquivo gerado é `build-dreamcast/320x240-fps/ignition-320x240-fps.cdi`.
+O arquivo gerado é `build-dreamcast/ignition-dc/ignition-dc.cdi`.
 Abra-o no [Flycast](https://github.com/flyinghead/flycast) ou grave-o em
 CD-R para um Dreamcast com suporte a MIL-CD. O
 [guia do port](platforms/dreamcast/README.md) descreve as outras opções de compilação.

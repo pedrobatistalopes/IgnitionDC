@@ -10,8 +10,7 @@ Development Studios. IgnitionDC builds on the [Ignition reimplementation by xesf
 
 ## Features
 
-- Races render at 320×240 and display at 640×480.
-- The build caps the frame rate at 30 FPS and shows the measured FPS on screen.
+- Races use software rendering and display at 640×480 with a 30 FPS cap.
 - Stereo sound effects use the Dreamcast AICA at 22.05 kHz and mute during pause.
 - Dreamcast controller support, an in-game button guide, Brazilian Portuguese,
   and VMU saves.
@@ -37,7 +36,7 @@ already extracted game directory containing `LEVELS/CANADA/CANADA.PIC`.
 Use `KOS_BASE` to point to your KallistiOS installation if you haven't sourced
 its environment. Set `MKDCDISC` to the executable path if it is outside `PATH`.
 
-The generated disc is `build-dreamcast/320x240-fps/ignition-320x240-fps.cdi`.
+The generated disc is `build-dreamcast/ignition-dc/ignition-dc.cdi`.
 Open it in [Flycast](https://github.com/flyinghead/flycast) or burn it to a CD-R
 for a Dreamcast with MIL-CD support. See the [Dreamcast build guide](platforms/dreamcast/README.md)
 for additional build options.
